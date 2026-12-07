@@ -6,7 +6,7 @@ import flet as ft
 import json
 import re
 
-
+SubmittedValues = tuple[str, str, str, str, str]
 
 def main(page: ft.Page):
     page.title = "Routes Example"
@@ -124,6 +124,31 @@ def main(page: ft.Page):
             login_first_name.error = "Vorname nicht gefunden"
             login_password.error = "Datei nicht vorhanden"
             print(f"Error-code: {error}")
+            page.update()
+            return
+
+
+
+        page.update()
+
+    def create_acc(_):
+        new_acc = (
+            (account_family_name.value or "").strip(),
+            (account_middle_name.value or "").strip(),
+            (account_first_name.value or "").strip(),
+            (account_password.value or "").strip(),
+        )
+        account_family_name.error = (
+            "Bitte gib einen Familiennamen ein." if not new_acc[0] else None
+        )
+        account_first_name.error = (
+            "Bitte gib einen Vornamen ein." if not new_acc[2] else None
+        )
+        account_password.error = (
+            "Bitte gib ein Passwort ein" if not new_acc[3] else None
+        )
+        if any((account_family_name.error, account_first_name.error, account_password.error)):
+            #creation_frame.update()
             page.update()
             return
         
@@ -351,10 +376,29 @@ def main(page: ft.Page):
                     controls=[
                         ft.SafeArea(
                             content=ft.Column(
+                                alignment=ft.MainAxisAlignment.CENTER,
+                                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                                 controls=[
                                     ft.AppBar(
                                         title=ft.Text("sign up"),
                                         bgcolor=ft.Colors.SURFACE_CONTAINER_HIGHEST,
+                                    ),
+                                    ft.Column(
+                                            expand=True,
+                                            alignment=ft.MainAxisAlignment.CENTER,
+                                            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                                            controls=[
+                                                account_family_name,
+                                                account_middle_name,
+                                                account_first_name,
+                                                account_password,
+                                                ft.Button(
+                                                    expand=True,
+                                                    content="Anlegen",
+                                                    on_click=create_acc,
+                                                ),
+                                            ]
+
                                     ),
                                     #ft.Text("Mail settings!"),
                                 ]
