@@ -24,7 +24,7 @@ def main(page: ft.Page):
     async def entry_dings(e):
         await page.push_route("/signed_in/entry_dings")
 
-    async def anzeige_dings(e):
+    async def show_time_entries(e):
         await page.push_route("/signed_in/anzeige_dings")
 
     async def to_root():
@@ -261,7 +261,7 @@ def main(page: ft.Page):
                                                                         ft.Button(
                                                                             expand=True,
                                                                             content="Übersicht",
-                                                                            on_click=anzeige_dings,
+                                                                            on_click=show_time_entries,
                                                                         ),
                                                                     ]
                                                                 )
