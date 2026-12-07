@@ -18,7 +18,7 @@ def main(page: ft.Page):
     async def to_sign_up(e):
         await page.push_route("/sign_up")
 
-    async def sign_in(e):
+    async def sign_in():
         await page.push_route("/signed_in")
 
     async def entry_dings(e):
@@ -27,7 +27,7 @@ def main(page: ft.Page):
     async def anzeige_dings(e):
         await page.push_route("/signed_in/anzeige_dings")
 
-    async def to_root(e):
+    async def to_root():
         await page.push_route("/")
     
     def build_rows(items: dict[str, dict[str, object]]) -> list[ft.DataRow]:
@@ -88,7 +88,7 @@ def main(page: ft.Page):
     start_time = ft.TextField(label="Startzeit (00:00)")
     end_time = ft.TextField(label="Endzeit (00:00)")
 
-    def login(_):
+    async def login(_):
         login_data = (
             (login_family_name.value or "").strip(),
             (login_first_name.value or "").strip(),
@@ -127,9 +127,21 @@ def main(page: ft.Page):
             page.update()
             return
 
-
+        await sign_in()
 
         page.update()
+
+    async def logout(_):
+        login_family_name.value = ""
+        login_first_name.value = ""
+        login_password.value = ""
+
+        login_family_name.error = None
+        login_first_name.error = None
+        login_password.error = None           
+        
+        await to_root()
+        page.update
 
     def create_acc(_):
         new_acc = (
@@ -182,7 +194,7 @@ def main(page: ft.Page):
                                                         controls=[
                                                             ft.Button(
                                                                 content="   Anmelden   ",
-                                                                on_click=sign_in, 
+                                                                on_click=login, 
                                                             ),
                                                             ft.Button(
                                                                 content="Nutzer anlegen",
@@ -218,7 +230,7 @@ def main(page: ft.Page):
                                 controls=[
                                     ft.Button(
                                         content="Ausloggen",
-                                        on_click=to_root,
+                                        on_click=logout,
                                     ),
                                     ft.Column(
                                         expand=True,
