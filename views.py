@@ -139,6 +139,10 @@ def main(page: ft.Page):
         entry_family_name.value = login_data[0]
         entry_first_name.value = login_data[1]
 
+        entry_family_name.disabled = True
+        entry_middle_name.disabled = True
+        entry_first_name.disabled = True        
+
 
         page.update()
 
