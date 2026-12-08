@@ -45,12 +45,7 @@ def main(page: ft.Page):
             for entry_id, entry in items.items()
         ]
         
-    time_entries_column = ft.Column(
-        expand=True,
-        spacing=10,
-        scroll=ft.ScrollMode.AUTO,
-        controls=[],
-    )
+
 
     table = ft.DataTable(
         expand=True,
@@ -73,6 +68,14 @@ def main(page: ft.Page):
         ],
         rows=[],
     )
+
+    time_entries_column = ft.Column(
+        expand=True,
+        spacing=10,
+        scroll=ft.ScrollMode.AUTO,
+        controls=[],
+    )
+
     login_family_name = ft.TextField(label="Familienname")
     login_first_name = ft.TextField(label="Vorname")
     login_password = ft.TextField(label="Passwort (123)")
@@ -126,8 +129,16 @@ def main(page: ft.Page):
             print(f"Error-code: {error}")
             page.update()
             return
-
+        
         await sign_in()
+
+        table.rows = build_rows(raw_json_data)
+        time_entries_column.controls = [table]
+        time_entries_column.update()
+
+        entry_family_name.value = login_data[0]
+        entry_first_name.value = login_data[1]
+
 
         page.update()
 
