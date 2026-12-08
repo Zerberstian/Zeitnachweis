@@ -1,5 +1,7 @@
 ## Überlegungsschema/Struktur
 
+geplante struktur:
+
 ```
 arbeitszeit-rechner/
 ├── src/
@@ -29,6 +31,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 .\.venv\Scripts\Activate.ps1 
 ```
+
 ## pip install flet
 
 ```
@@ -43,7 +46,15 @@ python -m pip install flet
 
 #############################################################################
 
-## Zukunftsscheiß
+## aktuelle sachen zum dran arbeiten
+
+- User File als vorläufiger DB ersatz 
+- tatsächliche Passwort verifizierung
+- 
+
+#############################################################################
+
+## req falls aus Server gehostet
 
 - Bei anmeldung API request zur User DB via Python Flask API
 - Hash vergleich mit Salz
