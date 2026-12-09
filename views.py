@@ -9,8 +9,9 @@ import re
 SubmittedValues = tuple[str, str, str, str, str]
 
 def main(page: ft.Page):
-    page.title = "Routes Example"
-
+    # ohne lehren Titel zeigt es sonst Flet lol
+    page.title = " "
+    
     print("Initial route:", page.route)
 
     # async macht den Handler asynchron; await wartet auf den Routenwechsel,
